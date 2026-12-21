@@ -15,86 +15,86 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="eye3.ico">
+    <None Include="src\eye3.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="metapad.ico">
+    <None Include="src\metapad.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="drop_arrow.bmp">
+    <None Include="src\drop_arrow.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="toolbar.bmp">
+    <None Include="src\toolbar.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="linkhand.cur">
+    <None Include="src\linkhand.cur">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="file_load.c">
+    <ClCompile Include="src\file_load.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="file_save.c">
+    <ClCompile Include="src\file_save.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="file_utils.c">
+    <ClCompile Include="src\file_utils.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="metapad.c">
+    <ClCompile Include="src\metapad.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="settings_load.c">
+    <ClCompile Include="src\settings_load.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="settings_save.c">
+    <ClCompile Include="src\settings_save.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="w32crt.c">
+    <ClCompile Include="src\w32crt.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="encoding.c">
+    <ClCompile Include="src\encoding.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="strings.c">
+    <ClCompile Include="src\strings.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="external_viewers.c">
+    <ClCompile Include="src\external_viewers.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="utils.c">
+    <ClCompile Include="src\utils.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="metapad.rc">
+    <ResourceCompile Include="src\metapad.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="include\consts.h">
+    <ClInclude Include="src\include\consts.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\globals.h">
+    <ClInclude Include="src\include\globals.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\macros.h">
+    <ClInclude Include="src\include\macros.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\encoding.h">
+    <ClInclude Include="src\include\encoding.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\metapad.h">
+    <ClInclude Include="src\include\metapad.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\resource.h">
+    <ClInclude Include="src\include\resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="include\utils.h">
+    <ClInclude Include="src\include\utils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="metapad.manifest" />
+    <Manifest Include="src\metapad.manifest" />
   </ItemGroup>
 </Project>
