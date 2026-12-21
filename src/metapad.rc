@@ -1,39 +1,39 @@
 //Microsoft Developer Studio generated resource script.
-//
+
 #include "resource.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
-/////////////////////////////////////////////////////////////////////////////
-//
-// Generated from the TEXTINCLUDE 2 resource.
-//
-//#include "afxres.h"
-#include <windows.h>
-#define IDC_STATIC (-1) 
 
-/////////////////////////////////////////////////////////////////////////////
+#include "version.h"
+
+// Generated from the TEXTINCLUDE 2 resource.
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include <windows.h>
+#include <commctrl.h>
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+#include <winres.h>
+
+#ifdef __MINGW32__
+#include <winuser.h>
+#endif // __MINGW32__
+
 #undef APSTUDIO_READONLY_SYMBOLS
 
-/////////////////////////////////////////////////////////////////////////////
 // English (U.S.) resources
-
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
 #pragma code_page(1252)
 #endif //_WIN32
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// 24
-//
 
-//1                       24      MOVEABLE PURE   "metapad.manifest"
+// Embed manifest for common controls and UTF-8 support
+#if defined(__MINGW32__) || defined(__clang__)
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "metapad.manifest"
+#endif // __MINGW32__ || __clang__
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Dialog
-//
+// Dialogs
 
 IDD_ABORT_PRINT DIALOG DISCARDABLE  0, 0, 186, 68
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
@@ -592,10 +592,8 @@ END
 
 
 #ifdef APSTUDIO_INVOKED
-/////////////////////////////////////////////////////////////////////////////
-//
+
 // TEXTINCLUDE
-//
 
 1 TEXTINCLUDE DISCARDABLE 
 BEGIN
@@ -617,10 +615,7 @@ END
 #endif    // APSTUDIO_INVOKED
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Menu
-//
+// Menus
 
 IDR_ESCAPE_SEQUENCES MENU DISCARDABLE 
 BEGIN
@@ -795,28 +790,19 @@ BEGIN
 END
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Icon
-//
+// Icons
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDI_PAD                 ICON    DISCARDABLE     "metapad.ico"
 IDI_EYE                 ICON    DISCARDABLE     "eye3.ico"
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Bitmap
-//
+// Bitmaps
 
 IDB_TOOLBAR             BITMAP  DISCARDABLE     "toolbar.bmp"
 IDB_DROP_ARROW          BITMAP  DISCARDABLE     "drop_arrow.bmp"
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Cursor
-//
+// Cursors
 
 #if defined(APSTUDIO_INVOKED) || defined(USE_RICH_EDIT)
 #if defined(APSTUDIO_INVOKED)
@@ -826,10 +812,7 @@ IDC_MYHAND                CURSOR  DISCARDABLE     "linkhand.cur"
 #endif
 #endif
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Accelerator
-//
+// Keyboard Accelerators
 
 IDR_ACCELERATOR ACCELERATORS DISCARDABLE 
 BEGIN
@@ -933,10 +916,7 @@ BEGIN
 END
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
 // String Table
-//
 
 STRINGTABLE DISCARDABLE 
 BEGIN
@@ -1081,18 +1061,49 @@ BEGIN
     IDS_NEW_INSTANCE        "New Window"
 END
 
+// Version Information
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION MAJOR_VERSION, MINOR_VERSION, BUILD_VERSION
+ PRODUCTVERSION MAJOR_VERSION, MINOR_VERSION, BUILD_VERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK // 0x0000003F
+// VS_FF_PRERELEASE marks a pre-1.0 build (version tools show it); it drops
+// off by itself once MAJOR_VERSION reaches 1.
+#if MAJOR_VERSION == 0
+ #define PRERELEASE_FLAG VS_FF_PRERELEASE // 0x00000002L
+#else
+ #define PRERELEASE_FLAG 0
+#endif
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG | PRERELEASE_FLAG // 0x00000001L // Debug build
+#else
+ FILEFLAGS VS_FF_RELEASE | PRERELEASE_FLAG // 0x00000000L // Release build
+#endif  // _DEBUG
+ FILEOS VOS_NT_WINDOWS32 // 0x00040004L (Windows NT and later)
+ FILETYPE VFT_APP // 0x00000001L
+ FILESUBTYPE VFT2_UNKNOWN // 0x00000000L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0" // 0x0409 = US English, 0x04B0 = Unicode (1200)
+        BEGIN
+            VALUE "Comments",         COMMENTS
+            VALUE "CompanyName",      COMPANYNAME
+            VALUE "FileDescription",  FILE_DESCRIPT
+            VALUE "FileVersion",      VERSION_STRING
+            VALUE "InternalName",     INTERNAL_NAME
+            VALUE "LegalCopyright",   LEGAL_COPYRIGHT
+            VALUE "LegalTrademarks",  TRADEMARKS
+            VALUE "OriginalFilename", ORIG_FILENAME
+            VALUE "ProductName",      PRODUCT_NAME
+            VALUE "ProductVersion",   VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        // Must match the language/codepage of the StringFileInfo block above.
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
 #endif    // English (U.S.) resources
-/////////////////////////////////////////////////////////////////////////////
-
-
-
-#ifndef APSTUDIO_INVOKED
-/////////////////////////////////////////////////////////////////////////////
-//
-// Generated from the TEXTINCLUDE 3 resource.
-//
-
-
-/////////////////////////////////////////////////////////////////////////////
-#endif    // not APSTUDIO_INVOKED
 

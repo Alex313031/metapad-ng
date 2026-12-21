@@ -1,0 +1,84 @@
+# Copyright 2026 Alex313031
+
+# gn-legacy build for metapad.
+
+import("//build/config/win/win.gni")  # use_clang_cl
+
+# The sources use GWL_WNDPROC and DWL_MSGRESULT and keep pointers in 32 bit
+# integers, so a 64 bit compiler rejects them.
+assert(target_cpu == "x86", "metapad only builds for 32 bit x86")
+
+group("metapad_all") {
+  public_deps = [
+    ":metapad",
+    ":metapad_le",
+  ]
+}
+
+# The two editions are the same sources built with a different define, in the
+# resource script as well as in the C code.
+metapad_sources = [
+  "src/cdecode.c",
+  "src/cdecode.h",
+  "src/cencode.c",
+  "src/cencode.h",
+  "src/metapad.c",
+  "src/metapad.rc",
+  "src/resource.h",
+  "src/version.h",
+]
+
+# metapad.exe, the RichEdit edition.
+executable("metapad") {
+  configs -= [ "//build/config/win:unicode" ]
+  configs += [ ":metapad_config" ]
+  defines = [ "USE_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+# metapad_le.exe, the LE edition, on the plain edit control.
+executable("metapad_le") {
+  configs -= [ "//build/config/win:unicode" ]
+  configs += [ ":metapad_config" ]
+  defines = [ "NO_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+config("metapad_config") {
+  # The sources are ANSI (narrow Win32 APIs, WinMain entry point), but
+  # //build/config/win:ansi is not used, for two reasons. It defines _MBCS,
+  # and MinGW-w64's tchar.h has no multibyte mapping: with it the _tcs* names
+  # are left without a function behind them. And it declares the sources
+  # UTF-8, where metapad.c is code page 1252.
+  include_dirs = [ "./src" ]
+  defines = [ "_CRT_SECURE_NO_WARNINGS" ]
+
+  # The warnings the upstream sources trip by the dozen.
+  cflags = [
+    "-Wno-missing-braces",
+    "-Wno-unknown-pragmas",
+    "-Wno-parentheses",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-pointer-to-int-cast",
+    "-Wno-int-to-pointer-cast",
+    "-Wno-misleading-indentation",
+  ]
+
+  if (use_llvm) {
+    cflags += [
+      "-Wno-logical-op-parentheses",
+      "-Wno-pragma-pack",
+      # The code page 1252 bytes in metapad.c's string literals.
+      "-Wno-invalid-source-encoding",
+    ]
+  }
+
+  # kernel32, user32, shell32 and comctl32 come from the default
+  # //build/config/win:windowed_subsystem config.
+  libs = [
+    "gdi32",
+    "comdlg32",
+    "advapi32",
+  ]
+}

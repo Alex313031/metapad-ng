@@ -20,7 +20,7 @@
 /****************************************************************************/
 
 #define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
+#include "version.h" /* the Windows version to target; before any Windows header */
 
 #ifdef BUILD_METAPAD_UNICODE
 #define _UNICODE
@@ -52,17 +52,14 @@
 
 #include "resource.h"
 
-#if defined(__MINGW32__)
+#include <stdlib.h> /* atoi, atol */
+
+#ifndef PROPSHEETHEADER_V1_SIZE
  #define PROPSHEETHEADER_V1_SIZE 40
-#else
- #include "w32crt.h"
 #endif
 
 #include "cencode.h"
 #include "cdecode.h"
-
-extern atol(const char*);
-extern atoi(const char*);
 
 #pragma intrinsic(memset)
 
@@ -143,9 +140,9 @@ extern atoi(const char*);
 #endif
 #else
 #ifdef USE_RICH_EDIT
-#define STR_ABOUT_NORMAL _T("metapad 3.6")
+#define STR_ABOUT_NORMAL "metapad " VERSION_STRING
 #else
-#define STR_ABOUT_NORMAL _T("metapad LE 3.6")
+#define STR_ABOUT_NORMAL "metapad LE " VERSION_STRING
 #endif
 #endif
 
@@ -2784,7 +2781,8 @@ void PopulateFavourites(void)
 				}
 				else {
 					mio.fType = MFT_STRING;
-					wsprintf(szMenu, (accel < 10 ? _T("&%d ") : _T("%d ")), accel++);
+					wsprintf(szMenu, (accel < 10 ? _T("&%d ") : _T("%d ")), accel);
+					accel++;
 					lstrcat(szMenu, szName);
 					j = -1;
 					mio.dwTypeData = szMenu;
