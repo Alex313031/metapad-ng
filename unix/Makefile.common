@@ -1,0 +1,66 @@
+# Shared by the Makefile.custom.* files in this directory, which only say
+# which compiler to use and where the output goes. Not used by itself.
+#
+# Run them from the top of the repository:
+#
+#     make -f unix/Makefile.custom.linux.i686
+#     make -f unix/Makefile.custom.linux.i686 RICHEDIT=NO_RICH_EDIT UNICODE=
+#     make -f unix/Makefile.custom.linux.i686 clean
+#
+# Each one sets, before including this file:
+#   CC, WINDRES, LINK   the compiler, the resource compiler and the linker
+#   BIN                 the exe to build
+#   OBJDIR              where the objects go
+#   UNICODE_LDFLAGS     what makes the runtime call wWinMain, if anything
+#
+# The GNUmakefile at the top of the repository is the maintained MinGW build;
+# these are kept for the compilers it does not name.
+
+# USE_RICH_EDIT for the RichEdit edition, NO_RICH_EDIT for the LE edition.
+RICHEDIT ?= USE_RICH_EDIT
+
+# UNICODE for a Unicode build, empty for an ANSI one: make UNICODE=
+UNICODE  ?= UNICODE
+
+SRCDIR   = src
+INCDIR   = $(SRCDIR)/include
+
+# w32crt.c is left out: it is the entry point for the MSVC builds that link
+# without the C runtime.
+SOURCES  = encoding.c external_viewers.c file_load.c file_save.c file_utils.c \
+           metapad.c settings_load.c settings_save.c strings.c utils.c
+OBJ      = $(SOURCES:%.c=$(OBJDIR)/%.o) $(OBJDIR)/metapad_private.res
+
+DEFINES  = -D__GNUWIN32__ -DNDEBUG -DWIN32 -D_WINDOWS -D$(RICHEDIT)
+#DEFINES  = -D__GNUWIN32__ -D_DEBUG -DWIN32 -D_WINDOWS -D$(RICHEDIT)
+LDFLAGS  =
+ifneq ($(UNICODE),)
+DEFINES += -D$(UNICODE)
+LDFLAGS += $(UNICODE_LDFLAGS)
+endif
+
+# -fcommon: include/globals.h defines the globals in a header, with no
+# "extern". The -Wno-* flags are for the type mismatches the sources are full
+# of, which GCC 14 and later treat as errors.
+CFLAGS   = -I$(INCDIR) $(DEFINES) -O2 -fcommon \
+           -Wno-incompatible-pointer-types -Wno-int-conversion
+LIBS     = -mwindows -lcomctl32 -lcomdlg32 -lgdi32 -lshell32 -ladvapi32 -lole32
+RM       = rm -f
+
+.PHONY: all clean
+all: $(BIN)
+
+clean:
+	$(RM) $(OBJ) "$(BIN)"
+
+$(BIN): $(OBJ)
+	@mkdir -p $(dir $(BIN))
+	$(LINK) $(OBJ) -o "$(BIN)" $(LDFLAGS) $(LIBS)
+
+$(OBJDIR)/%.o: $(SRCDIR)/%.c $(wildcard $(INCDIR)/*.h)
+	@mkdir -p $(OBJDIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJDIR)/metapad_private.res: $(SRCDIR)/metapad.rc $(wildcard $(INCDIR)/*.h) $(wildcard $(SRCDIR)/res/*)
+	@mkdir -p $(OBJDIR)
+	$(WINDRES) -I$(SRCDIR) -I$(INCDIR) $(DEFINES) --input-format=rc -o $@ $(SRCDIR)/metapad.rc -O coff

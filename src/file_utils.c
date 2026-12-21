@@ -23,8 +23,6 @@
 
 #include "include/metapad.h"
 
-
-
 void SetFileFormat(DWORD format, WORD reinterp) {
 	HCURSOR hcur;
 	HMENU hMenu = GetSubMenu(GetSubMenu(GetMenu(hwnd), 0), MPOS_FILE_FORMAT);
@@ -506,7 +504,7 @@ void UpdateSavedInfo() {
 
 
 
-__inline TCHAR CharLowerEx(TCHAR ch){
+static __inline TCHAR CharLowerEx(TCHAR ch){
 	if (ch < _T('A')) return ch;
 	else if (ch <= _T('Z')) return ch | _T(' ');
 	else if (ch < 0x80) return ch;
@@ -783,8 +781,8 @@ DWORD StrReplace(LPCTSTR szIn, LPTSTR* szOut, DWORD* bufLen, LPCTSTR szFind, LPC
 	}
 	if (gu)
 		for (k = 0; ++k < 6; ) {
-			kfree(&(LPTSTR)globs[k]);
-			kfree(&(LPTSTR)globe[k]);
+			kfree((LPVOID*)&globs[k]);
+			kfree((LPVOID*)&globe[k]);
 		}
 	return ct;
 }

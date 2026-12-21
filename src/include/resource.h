@@ -233,6 +233,7 @@ ID mapping:
 #define IDS_ENC_FAILED					224
 #define IDS_FILE_SAVING					225
 #define IDS_LFMT_NORMALIZE				226
+#define IDS_UTILS_NOMEM					430
 
 #define IDS_DECODEBASE_BADLEN			441
 #define IDS_DECODEBASE_BADCHAR			442
@@ -263,6 +264,8 @@ ID mapping:
 #define IDS_FILTER_EXEC					518
 #define IDS_FILTER_PLUGIN				519
 #define IDS_LOADLNG_ERROR				520
+#define STR_DEBUG_PATH					590
+#define STR_DEBUG_BADFREE				591
 
 /* IDSS_ setting key names for storing settings in registry or ini file */
 #define IDSS_WSTATE						600
@@ -346,6 +349,7 @@ ID mapping:
 #define IDSS_INSERTARRAY				680
 #define IDSS_LASTDIRECTORY				681
 #define IDSS_DIGITGRP					682		//3.7
+#define IDSS_DEBUG						699
 
 /* IDSD_ setting defaults values (3.7+). Localizable. */
 #define IDSD_QUOTE						756
@@ -702,7 +706,9 @@ ID mapping:
 #define IDB_TOOLBAR						8126	//3.7: moved from 126. Graphics are not localized
 #define IDB_DROP_ARROW					8131	//3.7: moved from 131. Graphics are not localized
 
-
+#ifndef IDC_STATIC
+ #define IDC_STATIC                  -1
+#endif // IDC_STATIC
 
 // Next default values for new objects
 // 

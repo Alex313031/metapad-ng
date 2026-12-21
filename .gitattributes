@@ -1,0 +1,31 @@
+# Normalize line endings: text is stored with LF in the repository.
+* text=auto
+
+# Sources and build files are LF everywhere, Windows checkouts included.
+*.c text eol=lf
+*.h text eol=lf
+*.rc text eol=lf
+*.manifest text eol=lf
+*.md text eol=lf
+*.gn text eol=lf
+*.cmake text eol=lf
+*.toolchain text eol=lf
+CMakeLists.txt text eol=lf
+GNUmakefile text eol=lf
+Makefile text eol=lf
+unix/Makefile.* text eol=lf
+
+# Visual Studio writes these with CRLF.
+*.sln text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+
+# Read by metapad itself, and by Notepad; CRLF like the old notes beside it.
+*.lng text eol=crlf
+*.txt text eol=crlf
+
+# Never touch these.
+*.ico binary
+*.bmp binary
+*.cur binary
+*.exe binary

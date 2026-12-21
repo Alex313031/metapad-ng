@@ -22,10 +22,8 @@
 /****************************************************************************/
 
 
+#include "include/framework.h"
 #include "include/metapad.h"
-#include <commdlg.h>
-
-
 
 
 DWORD LoadFileIntoBuffer(HANDLE hFile, LPBYTE* ppBuffer, DWORD* format) {

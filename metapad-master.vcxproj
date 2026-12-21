@@ -149,7 +149,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_METAPAD_UNICODE;_DEBUG;WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>USE_RICH_EDIT;_DEBUG;WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <UndefinePreprocessorDefinitions>
       </UndefinePreprocessorDefinitions>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -167,7 +167,7 @@
       <AdditionalOptions>/SUBSYSTEM:CONSOLE,5.00 /OSVERSION:4.00 /ENTRY:"_tWinMainCRTStartup" %(AdditionalOptions)</AdditionalOptions>
     </Link>
     <ResourceCompile>
-      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_ICON_SMALL;_UNICODE;UNICODE;BUILD_METAPAD_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_ICON_SMALL;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
     <ProjectReference>
       <LinkLibraryDependencies>true</LinkLibraryDependencies>
@@ -178,7 +178,7 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>Level3</WarningLevel>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_METAPAD_UNICODE;_DEBUG;WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NO_RICH_EDIT;_DEBUG;WIN32;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <UndefinePreprocessorDefinitions>
       </UndefinePreprocessorDefinitions>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -202,7 +202,7 @@
       <Profile>false</Profile>
     </Link>
     <ResourceCompile>
-      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_ICON_SMALL;_UNICODE;UNICODE;BUILD_METAPAD_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_ICON_SMALL;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <UndefinePreprocessorDefinitions>
       </UndefinePreprocessorDefinitions>
     </ResourceCompile>
@@ -273,7 +273,7 @@
       <Optimization>MinSpace</Optimization>
       <FunctionLevelLinking>false</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_METAPAD_UNICODE;WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>USE_RICH_EDIT;WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
       <ExceptionHandling>false</ExceptionHandling>
@@ -291,7 +291,7 @@
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
     </Link>
     <ResourceCompile>
-      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_ICON_SMALL;_UNICODE;UNICODE;BUILD_METAPAD_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>USE_RICH_EDIT;BUILD_ICON_SMALL;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalOptions>/GF %(AdditionalOptions)</AdditionalOptions>
     </ResourceCompile>
   </ItemDefinitionGroup>
@@ -302,7 +302,7 @@
       <Optimization>MinSpace</Optimization>
       <FunctionLevelLinking>false</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_METAPAD_UNICODE;WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NO_RICH_EDIT;WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
       <ExceptionHandling>false</ExceptionHandling>
@@ -323,7 +323,7 @@
       </MergeSections>
     </Link>
     <ResourceCompile>
-      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_ICON_SMALL;_UNICODE;UNICODE;BUILD_METAPAD_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NO_RICH_EDIT;BUILD_ICON_SMALL;UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <NullTerminateStrings>
       </NullTerminateStrings>
       <AdditionalOptions>/GF %(AdditionalOptions)</AdditionalOptions>
@@ -389,12 +389,20 @@
       <AdditionalOptions>/GF %(AdditionalOptions)</AdditionalOptions>
     </ResourceCompile>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>src;src\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
   <ItemGroup>
-    <None Include="src\drop_arrow.bmp" />
-    <None Include="src\eye3.ico" />
-    <None Include="src\linkhand.cur" />
-    <None Include="src\metapad.ico" />
-    <None Include="src\toolbar.bmp" />
+    <None Include="src\res\drop_arrow.bmp" />
+    <None Include="src\res\eye3.ico" />
+    <None Include="src\res\linkhand.cur" />
+    <None Include="src\res\metapad.ico" />
+    <None Include="src\res\toolbar.bmp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\encoding.c" />
@@ -415,14 +423,16 @@
   <ItemGroup>
     <ClInclude Include="src\include\consts.h" />
     <ClInclude Include="src\include\encoding.h" />
+    <ClInclude Include="src\include\framework.h" />
     <ClInclude Include="src\include\globals.h" />
     <ClInclude Include="src\include\macros.h" />
     <ClInclude Include="src\include\metapad.h" />
     <ClInclude Include="src\include\resource.h" />
     <ClInclude Include="src\include\utils.h" />
+    <ClInclude Include="src\include\version.h" />
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="src\metapad.manifest" />
+    <Manifest Include="src\res\metapad.manifest" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

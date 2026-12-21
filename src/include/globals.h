@@ -24,11 +24,8 @@
 #ifndef GLOBALS_H
 #define GLOBALS_H
 
-#include <commdlg.h>
 #include "consts.h"
 #include "metapad.h"
-
-
 
 SLWA SetLWA;
 SWT SetWindowTheme;
@@ -53,6 +50,7 @@ LPTSTR szFav, szMetapadIni;
 LPTSTR szFindText, szReplaceText, szInsert;
 LPBYTE pbFindTextSpec, pbReplaceTextSpec;
 TCHAR szStatusMessage[96];
+TCHAR gTmpBuf[MAXGBUF];
 LPTSTR szShadow;
 TCHAR shadowHold;
 DWORD shadowLen, shadowAlloc, shadowRngEnd;

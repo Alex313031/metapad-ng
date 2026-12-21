@@ -21,17 +21,7 @@
 /*                                                                          */
 /****************************************************************************/
 
-
-#define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
-
-#include <windows.h>
-#include <tchar.h>
-
-#ifdef UNICODE
-#include <wchar.h>
-#endif
-
+#include "include/framework.h"
 #include "include/globals.h"
 #include "include/resource.h"
 #include "include/macros.h"
@@ -41,7 +31,7 @@ extern HWND hwnd;
 extern HANDLE globalHeap;
 void ReportLastError(void);
 LPCTSTR GetString(WORD uID);
-LPCTSTR GetStringEx(WORD uID, WORD total, const LPSTR dict, WORD* dictidx, WORD* dictofs, LPTSTR dictcache, WORD* ofspop, LPCTSTR def);
+LPCTSTR GetStringEx(WORD uID, WORD total, LPCSTR dict, WORD* dictidx, WORD* dictofs, LPTSTR dictcache, WORD* ofspop, LPCTSTR def);
 
 static const BYTE bomLut[][4] = {{0x3,0xEF,0xBB,0xBF}, {0x2,0xFF,0xFE}, {0x2,0xFE,0xFF}};
 static const WORD bomIdx[] = {FC_ENC_UTF8, FC_ENC_UTF16, FC_ENC_UTF16BE};
@@ -72,12 +62,22 @@ static unsigned short encLut[] = {
 void ExpandDifMap(LPVOID map, WORD width, DWORD len){
 	switch(width){
 		case 1:
-			while(--len)
-				*(++(BYTE*)map) = *((BYTE*)map)+((BYTE*)map)[-1]+1;
+			{
+				BYTE* m = (BYTE*)map;
+				while(--len) {
+					++m;
+					*m = *m + m[-1] + 1;
+				}
+			}
 			break;
 		case 2:
-			while(--len)
-				*(++(WORD*)map) = *((WORD*)map)+((WORD*)map)[-1]+1;
+			{
+				WORD* m = (WORD*)map;
+				while(--len) {
+					++m;
+					*m = *m + m[-1] + 1;
+				}
+			}
 			break;
 	}
 }

@@ -26,11 +26,7 @@
  * @brief Currently, most of the project's code is here.
  */
 
-#define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
-
 #ifdef UNICODE
-#include <wchar.h>
 #define _CF_TEXT CF_UNICODETEXT
 #define _SF_TEXT (SF_TEXT || SF_UNICODE)
 #define TM_ENCODING TM_MULTICODEPAGE
@@ -40,12 +36,10 @@
 #define TM_ENCODING TM_SINGLECODEPAGE
 #endif
 
+#include "include/framework.h"
 #include "include/metapad.h"
 #include <shellapi.h>
-#include <commdlg.h>
-#include <commctrl.h>
 #include <winuser.h>
-
 
 #ifndef TBSTYLE_FLAT
 #define TBSTYLE_FLAT 0x0800
@@ -266,7 +260,7 @@ void CreateClient(HWND hParent, LPCTSTR szText, BOOL bWrap)
 		SetWindowPos(client, 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
 	}
 
-	wpOrigEditProc = (WNDPROC) SetWindowLongPtr(client, GWLP_WNDPROC, (LONG) EditProc);
+	wpOrigEditProc = (WNDPROC) SetWindowLongPtr(client, GWLP_WNDPROC, (LONG_PTR) EditProc);
 #else
 	DWORD dwStyle = ES_NOHIDESEL | WS_VSCROLL | ES_MULTILINE | WS_CHILD;
 
@@ -1659,7 +1653,7 @@ void SelectWord(LPTSTR* target, BOOL bSmart, BOOL bAutoSelect)
 }
 
 #ifdef STREAMING
-DWORD CALLBACK EditStreamIn(DWORD dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb)
+DWORD CALLBACK EditStreamIn(DWORD_PTR dwCookie, LPBYTE pbBuff, LONG cb, LONG *pcb)
 {
 	LPTSTR szBuffer = (LPTSTR)dwCookie;
 	LONG lBufferLength = lstrlen(szBuffer);
@@ -1975,7 +1969,7 @@ void GotoLine(LONG lLine, LONG lOffset) {
 	UpdateStatus(FALSE);
 }
 
-BOOL CALLBACK AboutDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK AboutDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	static BOOL bIcon = FALSE;
 	switch (uMsg) {
 		case WM_INITDIALOG:
@@ -2019,7 +2013,7 @@ BOOL CALLBACK AboutDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 	return TRUE;
 }
 
-BOOL CALLBACK AboutPluginDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK AboutPluginDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	switch (uMsg) {
 		case WM_INITDIALOG:
 			SetDlgItemText(hwndDlg, IDC_EDIT_PLUGIN_LANG, GetString(IDS_PLUGIN_LANGUAGE));
@@ -2042,7 +2036,7 @@ BOOL CALLBACK AboutPluginDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPAR
 }
 
 
-BOOL CALLBACK GotoDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK GotoDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	TCHAR szLine[12];
 	LONG lLine, lCol = 0;
 	switch (uMsg) {
@@ -2082,7 +2076,7 @@ BOOL CALLBACK GotoDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPar
 	}
 }
 
-BOOL CALLBACK AddFavDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK AddFavDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	TCHAR* szName = gTmpBuf;
 	switch (uMsg) {
 		case WM_INITDIALOG: {
@@ -2106,7 +2100,7 @@ BOOL CALLBACK AddFavDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 	}
 }
 
-BOOL CALLBACK CPDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK CPDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	LONG i, j;
 	TCHAR buf[64], buf2[128];
 	switch (uMsg) {
@@ -2146,7 +2140,7 @@ BOOL CALLBACK CPDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 	}
 }
 
-BOOL CALLBACK AdvancedPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK AdvancedPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	HKEY key;
 	HMENU hmenu, hsub;
 	MENUITEMINFO mio;
@@ -2339,7 +2333,7 @@ BOOL CALLBACK AdvancedPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 	}
 }
 
-BOOL CALLBACK Advanced2PageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK Advanced2PageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	INT i;
 	LPTSTR sz = NULL, buf = gTmpBuf;
 	HINSTANCE hinstTemp;
@@ -2426,7 +2420,7 @@ BOOL CALLBACK Advanced2PageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM l
 	return TRUE;
 }
 
-BOOL CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	static LOGFONT TmpPrimaryFont, TmpSecondaryFont;
 	static HFONT hfont = NULL, hfont2 = NULL;
@@ -2586,10 +2580,10 @@ BOOL CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 		}
 		break;
 	case WM_CTLCOLORBTN:
-		if (GetDlgItem(hwndDlg, IDC_COLOUR_BACK) == (HWND)lParam) return (BOOL)hbackbrush;
-		if (GetDlgItem(hwndDlg, IDC_COLOUR_FONT) == (HWND)lParam) return (BOOL)hfontbrush;
-		if (GetDlgItem(hwndDlg, IDC_COLOUR_BACK2) == (HWND)lParam) return (BOOL)hbackbrush2;
-		if (GetDlgItem(hwndDlg, IDC_COLOUR_FONT2) == (HWND)lParam) return (BOOL)hfontbrush2;
+		if (GetDlgItem(hwndDlg, IDC_COLOUR_BACK) == (HWND)lParam) return (INT_PTR)hbackbrush;
+		if (GetDlgItem(hwndDlg, IDC_COLOUR_FONT) == (HWND)lParam) return (INT_PTR)hfontbrush;
+		if (GetDlgItem(hwndDlg, IDC_COLOUR_BACK2) == (HWND)lParam) return (INT_PTR)hbackbrush2;
+		if (GetDlgItem(hwndDlg, IDC_COLOUR_FONT2) == (HWND)lParam) return (INT_PTR)hfontbrush2;
 		return FALSE;
 	case WM_COMMAND:
 		switch (LOWORD(wParam)) {
@@ -2750,7 +2744,7 @@ BOOL CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
 	return TRUE;
 }
 
-BOOL CALLBACK GeneralPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
+INT_PTR CALLBACK GeneralPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 	LPTSTR sz = NULL, buf = gTmpBuf;
 	TCHAR szInt[5];
 	int nTmp;
@@ -3771,6 +3765,7 @@ LRESULT WINAPI MainWndProc(HWND hwndMain, UINT Msg, WPARAM wParam, LPARAM lParam
 				break;
 			/*
 			case ID_RUN_HELP:
+			case WM_HELP:
 				{
 					TCHAR* pch;
 					TCHAR buf[200];
@@ -3830,7 +3825,7 @@ LRESULT WINAPI MainWndProc(HWND hwndMain, UINT Msg, WPARAM wParam, LPARAM lParam
 						lstrcpy(szTmp, _T("\t \r\n"));
 						szTmp[1] = _T('\0');
 						if (options.bInsertSpaces || LOWORD(wParam) == ID_UNTABIFY || LOWORD(wParam) == ID_TABIFY) {
-#if UNICODE
+#ifdef UNICODE
 							wmemset(szTmp+4, _T(' '), options.nTabStops);
 #else
 							memset(szTmp+4, _T(' '), options.nTabStops);
@@ -4414,9 +4409,6 @@ DWORD WINAPI LoadThread(LPVOID lpParameter) {
 	return 0;
 }
 
-#if defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR)
-#include "mingw-unicode-gui.c"
-#endif
 int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR szCmdLine, int nCmdShow)
 {
 	WNDCLASS wc;
@@ -4491,7 +4483,7 @@ int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR szCmdL
 		while(szCmdLine[0] == _T(' ')) { szCmdLine++; nCmdLen--; }
 		while(szCmdLine[nCmdLen - 1] == _T(' ')) nCmdLen--;
 		if (nCmdLen > 1 && szCmdLine[0] == _T('/')) {
-			chOption = (TCHAR)CharLower((LPTSTR)szCmdLine[1]);
+			chOption = (TCHAR)(DWORD_PTR)CharLower((LPTSTR)(DWORD_PTR)szCmdLine[1]);
 			szCmdLine += 2; nCmdLen -= 2;
 			switch (chOption){
 			case _T('s'):
@@ -4604,7 +4596,7 @@ int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR szCmdL
 		while(szCmdLine[0] == _T(' ')) { szCmdLine++; nCmdLen--; }
 		while(szCmdLine[nCmdLen - 1] == _T(' ')) nCmdLen--;
 		if (nCmdLen > 1 && szCmdLine[0] == _T('/')) {
-			chOption = (TCHAR)CharLower((LPTSTR)szCmdLine[1]);
+			chOption = (TCHAR)(DWORD_PTR)CharLower((LPTSTR)(DWORD_PTR)szCmdLine[1]);
 			szCmdLine += 2; nCmdLen -= 2;
 			while(szCmdLine[0] == _T(' ')) { szCmdLine++; nCmdLen--; }
 			switch (chOption){

@@ -26,11 +26,8 @@
  * @brief Settings saving functions.
  */
 
+#include "include/framework.h"
 #include "include/metapad.h"
-#ifdef UNICODE
-#include <wchar.h>
-#endif
-
 
 /**
  * Save an option.

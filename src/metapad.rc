@@ -1,21 +1,23 @@
 //Microsoft Developer Studio generated resource script.
-//
+
 #include "include/resource.h"
 #include "include/consts.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
-/////////////////////////////////////////////////////////////////////////////
-//
-// Generated from the TEXTINCLUDE 2 resource.
-//
-//#include "afxres.h"
-#include <windows.h>
-#define IDC_STATIC (-1)
 
-/////////////////////////////////////////////////////////////////////////////
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include <windows.h>
+#include <commctrl.h>
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+#include <winres.h>
+
+#ifdef __MINGW32__
+#include <winuser.h>
+#endif // __MINGW32__
+
 #undef APSTUDIO_READONLY_SYMBOLS
 
-/////////////////////////////////////////////////////////////////////////////
 // English (U.S.) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
@@ -24,17 +26,16 @@ LANGUAGE LANG_ENGLISH,SUBLANG_ENGLISH_US
 #pragma code_page(1252)
 #endif //_WIN32
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// 24
-//
+// Manifest
 
-//1					24	MOVEABLE PURE   "metapad.manifest"
+// Embedded here for MinGW and Clang only. The Visual Studio project lists
+// metapad.manifest itself and has the linker embed it; a second copy from
+// here would be a duplicate resource.
+#if defined(__MINGW32__) || defined(__clang__)
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "res/metapad.manifest"
+#endif // __MINGW32__ || __clang__
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Dialog
-//
+// Dialogs
 
 IDD_ABORT_PRINT DIALOG DISCARDABLE	0,0,140,55
 STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
@@ -332,10 +333,7 @@ BEGIN
 END
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
 // DESIGNINFO
-//
 
 #ifdef APSTUDIO_INVOKED
 GUIDELINES DESIGNINFO DISCARDABLE
@@ -503,10 +501,7 @@ END
 
 
 #ifdef APSTUDIO_INVOKED
-/////////////////////////////////////////////////////////////////////////////
-//
 // TEXTINCLUDE
-//
 
 1 TEXTINCLUDE DISCARDABLE
 BEGIN
@@ -528,10 +523,7 @@ END
 #endif	// APSTUDIO_INVOKED
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Menu
-//
+// Menus
 
 IDR_ESCAPE_SEQUENCES MENU DISCARDABLE
 BEGIN
@@ -758,47 +750,35 @@ BEGIN
 END
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Icon
-//
+// Icons
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 #if defined(BUILD_ICON_SMALL)
-IDI_PAD				ICON	DISCARDABLE	"metapad.small.ico"
+IDI_PAD				ICON	DISCARDABLE	"res/metapad.small.ico"
 #elif defined(BUILD_ICON_LEGACY)
-IDI_PAD				ICON	DISCARDABLE	"metapad.legacy.ico"
+IDI_PAD				ICON	DISCARDABLE	"res/metapad.legacy.ico"
 #else
-IDI_PAD				ICON	DISCARDABLE	"metapad.ico"
+IDI_PAD				ICON	DISCARDABLE	"res/metapad.ico"
 #endif
-IDI_EYE				ICON	DISCARDABLE	"eye3.ico"
+IDI_EYE				ICON	DISCARDABLE	"res/eye3.ico"
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Bitmap
-//
+// Bitmaps
 
-IDB_TOOLBAR			BITMAP  DISCARDABLE	"toolbar.bmp"
-IDB_DROP_ARROW		BITMAP  DISCARDABLE	"drop_arrow.bmp"
+IDB_TOOLBAR			BITMAP  DISCARDABLE	"res/toolbar.bmp"
+IDB_DROP_ARROW		BITMAP  DISCARDABLE	"res/drop_arrow.bmp"
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Cursor
-//
+// Cursors
 
 #if defined(APSTUDIO_INVOKED) || defined(USE_RICH_EDIT)
 #if defined(APSTUDIO_INVOKED)
-IDC_MYHAND$(USE_RICH_EDIT)	CURSOR  DISCARDABLE	"linkhand.cur"
+IDC_MYHAND$(USE_RICH_EDIT)	CURSOR  DISCARDABLE	"res/linkhand.cur"
 #else
-IDC_MYHAND					CURSOR  DISCARDABLE	"linkhand.cur"
+IDC_MYHAND					CURSOR  DISCARDABLE	"res/linkhand.cur"
 #endif
 #endif
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Accelerator
-//
+// Keyboard Accelerators
 
 IDR_ACCELERATOR ACCELERATORS DISCARDABLE
 BEGIN
@@ -925,23 +905,20 @@ BEGIN
 END
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// String Table
-//
-
+// Version Information
 
 VS_VERSION_INFO VERSIONINFO
 	FILEVERSION VI_VERVI
 	PRODUCTVERSION VI_VERVI
-	FILEFLAGSMASK 0x3fL
-#ifdef DEBUG
-	FILEFLAGS 0x1L
+	FILEFLAGSMASK VS_FFI_FILEFLAGSMASK // 0x0000003F
+#if defined(DEBUG) || defined(_DEBUG)
+	FILEFLAGS VS_FF_DEBUG // 0x00000001L // Debug build
 #else
-	FILEFLAGS 0x0L
+	FILEFLAGS 0x0L // Release build
 #endif
-	FILEOS 0x40004L
-	FILETYPE 0x1L
+	FILEOS VOS_NT_WINDOWS32 // 0x00040004L (Windows NT and later)
+	FILETYPE VFT_APP // 0x00000001L
+	FILESUBTYPE VFT2_UNKNOWN // 0x00000000L
 BEGIN
 	BLOCK "StringFileInfo"
 	BEGIN
@@ -954,28 +931,16 @@ BEGIN
 			VALUE "ProductVersion", VI_VER
 			VALUE "CompanyName", VI_BUILDER
 			VALUE "LegalCopyright", VI_COPY
-
+			VALUE "InternalName", VI_INTERNALNAME
+			VALUE "LegalTrademarks", VI_TRADEMARK
+			VALUE "OriginalFilename", VI_FILENAME
 		END
 	END
 	BLOCK "VarFileInfo"
 	BEGIN
+		// Must match the language/codepage of the StringFileInfo block above.
 		VALUE "Translation", 0x409, 1200
 	END
 END
 
-
 #endif	// English (U.S.) resources
-/////////////////////////////////////////////////////////////////////////////
-
-
-
-#ifndef APSTUDIO_INVOKED
-/////////////////////////////////////////////////////////////////////////////
-//
-// Generated from the TEXTINCLUDE 3 resource.
-//
-
-
-/////////////////////////////////////////////////////////////////////////////
-#endif	// not APSTUDIO_INVOKED
-

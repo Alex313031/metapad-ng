@@ -49,7 +49,7 @@ LPVOID kallocex(DWORD len, BOOL zeroMem) {
 #endif
 		}
 		if (++_kallocn > _kalloca) {
-			kgrowbuf(&(LPVOID)_kalloct, sizeof(LPVOID), _kallocn, &_kalloca, NULL, 0);
+			kgrowbuf((LPVOID*)&_kalloct, sizeof(LPVOID), _kallocn, &_kalloca, NULL, 0);
 #ifdef _DEBUG
 			kgrowbuf(&_kallocts, sizeof(DWORD), _kallocn, &_n, NULL, 0);
 #endif
@@ -135,26 +135,26 @@ INT kbinsearch(LPVOID list[], LPVOID tgt, DWORD width, DWORD l, DWORD r, BOOL in
 	case 4:
 		while (l < r) {
 			m = l + (r-l)/2;
-			if (((DWORD*)list)[m] < (DWORD)tgt) l = m+1;
+			if (((DWORD*)list)[m] < (DWORD)(DWORD_PTR)tgt) l = m+1;
 			else r = m;
 		}
-		if (insert || (l < ol && ((DWORD*)list)[l] == (DWORD)tgt)) return l;
+		if (insert || (l < ol && ((DWORD*)list)[l] == (DWORD)(DWORD_PTR)tgt)) return l;
 		break;
 	case 2:
 		while (l < r) {
 			m = l + (r-l)/2;
-			if (((WORD*)list)[m] < (WORD)tgt) l = m+1;
+			if (((WORD*)list)[m] < (WORD)(DWORD_PTR)tgt) l = m+1;
 			else r = m;
 		}
-		if (insert || (l < ol && ((WORD*)list)[l] == (WORD)tgt)) return l;
+		if (insert || (l < ol && ((WORD*)list)[l] == (WORD)(DWORD_PTR)tgt)) return l;
 		break;
 	case 1:
 		while (l < r) {
 			m = l + (r-l)/2;
-			if (((LPBYTE)list)[m] < (BYTE)tgt) l = m+1;
+			if (((LPBYTE)list)[m] < (BYTE)(DWORD_PTR)tgt) l = m+1;
 			else r = m;
 		}
-		if (insert || (l < ol && ((LPBYTE)list)[l] == (BYTE)tgt)) return l;
+		if (insert || (l < ol && ((LPBYTE)list)[l] == (BYTE)(DWORD_PTR)tgt)) return l;
 		break;
 	case 0:
 		while (l < r) {
@@ -168,9 +168,13 @@ INT kbinsearch(LPVOID list[], LPVOID tgt, DWORD width, DWORD l, DWORD r, BOOL in
 	return -1;
 }
 
+// Appends a line to the debug log when options.bDebug is set. The log is the
+// file named by STR_DEBUG_PATH, in the directory metapad.exe is in.
 VOID kdebuglog(INT id, LPVOID* data) {
 	HANDLE f;
 	DWORD ch=0;
+	TCHAR path[MAX_PATH + 32];
+	LPTSTR name;
 	if (!options.bDebug) return;
 	*gTmpBuf = 0;
 	GetTimeFormat(LOCALE_USER_DEFAULT, 0, NULL, GetString(IDSD_CUSTOMDATE), gTmpBuf, 100);
@@ -190,7 +194,12 @@ VOID kdebuglog(INT id, LPVOID* data) {
 //#ifdef UNICODE
 //	ch = WideCharToMultiByte(CP_UTF8, 0, (LPTSTR)gTmpBuf, -1, (LPSTR)gTmpBuf+1, (MAXGBUF-2) * sizeof(TCHAR), NULL, NULL);
 //#endif
-	if (INVALID_HANDLE_VALUE == (f = CreateFile(GetString(STR_DEBUG_PATH), FILE_APPEND_DATA, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL))) return;
+	ch = GetModuleFileName(NULL, path, MAX_PATH);
+	if (!ch || ch >= MAX_PATH) return;
+	name = lstrrchr(path, _T('\\'));
+	name = name ? name + 1 : path;
+	lstrcpyn(name, GetString(STR_DEBUG_PATH), 32);
+	if (INVALID_HANDLE_VALUE == (f = CreateFile(path, FILE_APPEND_DATA, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL))) return;
 	WriteFile(f, gTmpBuf, lstrlen(gTmpBuf)*sizeof(TCHAR), &ch, NULL);
 	CloseHandle(f);
 }

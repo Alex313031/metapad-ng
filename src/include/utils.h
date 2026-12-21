@@ -24,17 +24,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-#define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
-
-#include <windows.h>
-#include <tchar.h>
-#ifdef UNICODE
-#include <wchar.h>
-#endif
-#ifdef _DEBUG
-#include <stdio.h>
-#endif
+#include "framework.h"
 #include "globals.h"
 #include "macros.h"
 #include "resource.h"

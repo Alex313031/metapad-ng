@@ -1,0 +1,152 @@
+# Copyright 2026 Alex313031
+
+# gn-legacy build for metapad.
+
+import("//build/config/win/win.gni")  # use_clang_cl
+
+group("metapad_all") {
+  public_deps = [
+    ":metapad",
+    ":metapad_ansi",
+    ":metapad_le",
+    ":metapad_le_ansi",
+  ]
+}
+
+# The four editions are one set of sources built with different defines, in
+# the resource script as well as in the C code:
+#   USE_RICH_EDIT / NO_RICH_EDIT   the RichEdit control, or the plain edit
+#                                  control (the LE edition)
+#   UNICODE                        a Unicode build, or without it an ANSI one
+#
+# w32crt.c is left out: it is the entry point for the MSVC builds that link
+# without the C runtime.
+metapad_sources = [
+  "src/encoding.c",
+  "src/external_viewers.c",
+  "src/file_load.c",
+  "src/file_save.c",
+  "src/file_utils.c",
+  "src/include/consts.h",
+  "src/include/encoding.h",
+  "src/include/framework.h",
+  "src/include/globals.h",
+  "src/include/macros.h",
+  "src/include/metapad.h",
+  "src/include/resource.h",
+  "src/include/utils.h",
+  "src/include/version.h",
+  "src/metapad.c",
+  "src/metapad.rc",
+  "src/settings_load.c",
+  "src/settings_save.c",
+  "src/strings.c",
+  "src/utils.c",
+]
+
+# metapad.exe: Unicode, RichEdit. //build/config/win:unicode, which every
+# target has by default, defines UNICODE and links with -municode.
+executable("metapad") {
+  configs += [ ":metapad_config" ]
+  defines = [ "USE_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+# metapad_le.exe: Unicode, plain edit control.
+executable("metapad_le") {
+  configs += [ ":metapad_config" ]
+  defines = [ "NO_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+# metapad_ansi.exe: ANSI, RichEdit.
+executable("metapad_ansi") {
+  configs -= [ "//build/config/win:unicode" ]
+  configs += [ ":metapad_config" ]
+  defines = [ "USE_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+# metapad_le_ansi.exe: ANSI, plain edit control.
+executable("metapad_le_ansi") {
+  configs -= [ "//build/config/win:unicode" ]
+  configs += [ ":metapad_config" ]
+  defines = [ "NO_RICH_EDIT" ]
+  sources = metapad_sources
+}
+
+config("metapad_config") {
+  # "src" as well as "src/include": metapad.rc names its resources and headers
+  # from the directory it is in.
+  include_dirs = [
+    "./src",
+    "./src/include",
+  ]
+
+  defines = [
+    "_CRT_SECURE_NO_WARNINGS",
+
+    # Picks res/metapad.small.ico, as the Visual Studio project does.
+    "BUILD_ICON_SMALL",
+  ]
+
+  cflags = [
+    # The type mismatches the upstream sources are full of, which Visual C++
+    # accepts and current GCC and Clang treat as errors.
+    "-Wno-incompatible-pointer-types",
+    "-Wno-int-conversion",
+
+    # And the warnings they trip by the dozen.
+    "-Wno-missing-braces",
+    "-Wno-unknown-pragmas",
+    "-Wno-parentheses",
+    "-Wno-unused-variable",
+    "-Wno-unused-but-set-variable",
+    "-Wno-unused-value",
+    "-Wno-pointer-sign",
+    "-Wno-misleading-indentation",
+    "-Wno-sequence-point",
+    "-Wno-comment",
+    "-Wno-macro-redefined",
+    "-Wno-discarded-qualifiers",
+
+    # The printf calls in the _DEBUG-only code pass pointers for %08X.
+    "-Wno-format",
+  ]
+
+  # include/globals.h defines the globals in a header, with no "extern", so
+  # every object has its own copy for the linker to merge. GCC and Clang have
+  # refused that by default for years.
+  if (use_clang_cl) {
+    cflags += [ "/clang:-fcommon" ]
+  } else {
+    cflags += [ "-fcommon" ]
+  }
+
+  if (use_llvm) {
+    cflags += [
+      "-Wno-unknown-warning-option",
+      "-Wno-logical-op-parentheses",
+      "-Wno-unsequenced",
+      "-Wno-incompatible-pointer-types-discards-qualifiers",
+      "-Wno-pragma-pack",
+      "-Wno-invalid-source-encoding",
+      "-Wno-empty-body",
+      "-Wno-tautological-constant-out-of-range-compare",
+    ]
+  } else {
+    cflags += [
+      "-Wno-maybe-uninitialized",
+      "-Wno-array-bounds",
+    ]
+  }
+
+  # kernel32, user32, shell32 and comctl32 come from the default
+  # //build/config/win:windowed_subsystem config.
+  libs = [
+    "gdi32",
+    "comdlg32",
+    "advapi32",
+    "ole32",
+  ]
+}

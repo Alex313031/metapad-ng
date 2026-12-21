@@ -26,10 +26,8 @@
  * @brief File saving functions.
  */
 
+#include "include/framework.h"
 #include "include/metapad.h"
-#include <commdlg.h>
-
-
 
 
 /**

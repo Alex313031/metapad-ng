@@ -26,11 +26,8 @@
  * @brief Settings loading functions.
  */
 
+#include "include/framework.h"
 #include "include/metapad.h"
-#ifdef UNICODE
-#include <wchar.h>
-#endif
-
 
 /**
  * Load a binary option.

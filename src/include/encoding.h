@@ -1,7 +1,8 @@
 /****************************************************************************/
 /*                                                                          */
-/*   metapad 3.6+                                                           */
+/*   metapad 3.7.2+                                                         */
 /*                                                                          */
+/*   Copyright (C) 2026 Alex313031                                          */
 /*   Copyright (C) 2021 SoBiT Corp                                          */
 /*   Copyright (C) 2013 Mario Rugiero                                       */
 /*   Copyright (C) 1999-2011 Alexander Davidson                             */
@@ -24,15 +25,7 @@
 #ifndef ENCODING_H
 #define ENCODING_H
 
-#define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
-
-#include <windows.h>
-#include <tchar.h>
-
-#ifdef UNICODE
-#include <wchar.h>
-#endif
+#include "framework.h"
 
 INT DecodeBase( BYTE base, LPCTSTR code, LPBYTE bin, INT len, BYTE extractMode, BYTE alignMode, BOOL showError, LPCTSTR* end );
 INT EncodeBase( BYTE base, LPBYTE bin, LPTSTR code, INT len, LPBYTE* end );

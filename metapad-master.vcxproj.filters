@@ -15,19 +15,19 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\eye3.ico">
+    <None Include="src\res\eye3.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="src\metapad.ico">
+    <None Include="src\res\metapad.ico">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="src\drop_arrow.bmp">
+    <None Include="src\res\drop_arrow.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="src\toolbar.bmp">
+    <None Include="src\res\toolbar.bmp">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="src\linkhand.cur">
+    <None Include="src\res\linkhand.cur">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
@@ -95,6 +95,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Manifest Include="src\metapad.manifest" />
+    <Manifest Include="src\res\metapad.manifest" />
   </ItemGroup>
 </Project>

@@ -22,12 +22,8 @@
 /****************************************************************************/
 
 
+#include "include/framework.h"
 #include "include/metapad.h"
-#include <commctrl.h>
-#ifdef UNICODE
-#include <wchar.h>
-#endif
-
 
 #define WS_EX_LAYOUTRTL	0x00400000L
 
@@ -218,7 +214,7 @@ static const CHAR strings[] = ""
 /*		518		IDS_FILTER_EXEC					*/	"\0Executable Files (*.exe)|*.exe|All Files (*.*)|*.*|"
 /*		519		IDS_FILTER_PLUGIN				*/	"\0metapad language plugins (*.lng, *.dll)|*.lng;*.dll|All Files (*.*)|*.*|"
 /*		520		IDS_LOADLNG_ERROR				*/	"\0Error loading language plugin on line %s: ID number missing or out of range or invalid escape sequence"
-/*		590		STR_DEBUG_PATH					*/	"\0R:\\TEMP\\metapadd.log"
+/*		590		STR_DEBUG_PATH					*/	"\0metapad_debug.log"
 /*		591		STR_DEBUG_BADFREE				*/	"\0BAD FREE%d %08X:%08X:"
 /*		600		IDSS_WSTATE						*/	"\0w_WindowState"
 /*		601		IDSS_WLEFT						*/	"\0w_Left"
@@ -882,7 +878,7 @@ BOOL LoadAndVerifyLanguagePlugin(LPCTSTR szPlugin, BOOL checkver, HINSTANCE* hin
 	if (dll = (szPlugin[lstrlen(szPlugin)-1] == _T('l')))
 		*hinstTemp = LoadLibrary(szPlugin);
 	else
-		*hinstTemp = (HINSTANCE)LoadLng((LPTSTR)szPlugin, &pstr, &pstridx, &pstrofs);
+		*hinstTemp = (HINSTANCE)(DWORD_PTR)LoadLng((LPTSTR)szPlugin, &pstr, &pstridx, &pstrofs);
 	if (!*hinstTemp) {
 		if (!dll) { kfree(&pstr); kfree(&pstridx); }
 		ERROROUT(GetString(IDS_INVALID_PLUGIN_ERROR));
@@ -955,7 +951,7 @@ BOOL ParseAccels(HACCEL acc) {
 	if (!(accKeys = kcallocz(n, sizeof(WORD)))) return FALSE;
 	if (!(accCmds = kcallocz(n, sizeof(WORD)))) return FALSE;
 	for (i=0; i<n; i++) {
-		p = kbinsearch((LPVOID*)accCmds, (LPVOID)acm[i].cmd, sizeof(WORD), 0, i, TRUE);
+		p = kbinsearch((LPVOID*)accCmds, (LPVOID)(DWORD_PTR)acm[i].cmd, sizeof(WORD), 0, i, TRUE);
 		for (j=i; j>p; j--) {
 			accCmds[j] = accCmds[j-1];
 			accKeys[j] = accKeys[j-1];
@@ -978,7 +974,7 @@ BOOL GetAccelStr(WORD uID, LPTSTR buf){
 	LPCTSTR sz;
 	if (!accCmds || !accKeys || !buf) return FALSE;
 	if (!vkstrofs && !(vkstrofs = kcallocz(MAXACCELKEYS, sizeof(WORD)))) return FALSE;
-	if (0 > (i = kbinsearch((LPVOID*)accCmds, (LPVOID)uID, sizeof(WORD), 0, accNum, FALSE))) return FALSE;
+	if (0 > (i = kbinsearch((LPVOID*)accCmds, (LPVOID)(DWORD_PTR)uID, sizeof(WORD), 0, accNum, FALSE))) return FALSE;
 	key = accKeys[i];
 	*buf = '\0';
 	for (i=0; i < ARRLEN(vkmodord); i++){
@@ -1028,7 +1024,7 @@ LPCTSTR GetStringEx(WORD uID, WORD total, LPCSTR dict, WORD* dictidx, WORD* dict
 	if (dictidx) {
 		if (dictidx[0]>=dictidx[1])
 			ExpandDifMap(dictidx, sizeof(*dictidx), total);
-		if (0 > (SHORT)(idx = kbinsearch((LPVOID*)dictidx, (LPVOID)uID, sizeof(uID), 0, total, FALSE)))
+		if (0 > (SHORT)(idx = kbinsearch((LPVOID*)dictidx, (LPVOID)(DWORD_PTR)uID, sizeof(uID), 0, total, FALSE)))
 			return def;
 	} else idx = uID;
 	while(1) {
@@ -1094,7 +1090,7 @@ void LocalizeMenuItems(HMENU m, HMENU pm, WORD pos, WORD depth, LPTSTR tpbuf, LP
 				psub[j] = mio.hSubMenu;
 				pgpos[j] = gpos;
 				gpos++;
-			} else if (mio.wID <= 0xffff && (LPVOID)mio.wID != (LPVOID)mio.hSubMenu)
+			} else if (mio.wID <= 0xffff && (UINT_PTR)mio.wID != (UINT_PTR)mio.hSubMenu)
 				pgpos[j] = mio.wID;
 			else gpos = (gpos & ~0xf) + 0x10;
 		}
@@ -1108,7 +1104,7 @@ void LocalizeMenuItems(HMENU m, HMENU pm, WORD pos, WORD depth, LPTSTR tpbuf, LP
 		if (mio.hSubMenu && IsMenu(mio.hSubMenu)) {
 			popup = TRUE;
 			cmd = pos;
-		} else if (mio.wID <= 0xffff && (LPVOID)mio.wID != (LPVOID)mio.hSubMenu)
+		} else if (mio.wID <= 0xffff && (UINT_PTR)mio.wID != (UINT_PTR)mio.hSubMenu)
 			cmd = (WORD)mio.wID;
 		else gpos = (gpos & ~0xf) + 0x10;
 		if (pm && cmd) {
@@ -1142,7 +1138,7 @@ void LocalizeMenuItems(HMENU m, HMENU pm, WORD pos, WORD depth, LPTSTR tpbuf, LP
 			}
 		}
 	}
-	kfree(&(LPVOID)psub);
+	kfree((LPVOID*)&psub);
 	kfree(&pgpos);
 }
 

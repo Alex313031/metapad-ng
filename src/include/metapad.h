@@ -24,20 +24,8 @@
 #ifndef METAPAD_H
 #define METAPAD_H
 
-#define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT 0x0400
+#include "framework.h"
 
-#include <windows.h>
-#include <tchar.h>
-#ifdef _DEBUG
-#include <stdio.h>
-#endif
-
-#ifdef USE_RICH_EDIT
-#include <richedit.h>
-#include <commdlg.h>
-#define STR_RICHDLL "RICHED20.DLL"
-#endif
 #if !defined(UNICODE) && !defined(__MINGW64_VERSION_MAJOR)
 extern long _ttol(const TCHAR*);
 extern int _ttoi(const TCHAR*);
@@ -51,6 +39,76 @@ extern int _ttoi(const TCHAR*);
 #endif
 
 #include "consts.h"
+#include "macros.h"
+
+
+///// Types the globals are declared with /////
+
+typedef BOOL (WINAPI *SLWA)(HWND hwnd, COLORREF crKey, BYTE bAlpha, DWORD dwFlags);
+typedef BOOL (WINAPI *SWT)(HWND hwnd, LPTSTR textSubAppName, LPTSTR textSubIdList);
+
+typedef struct tag_options {
+	BOOL bQuickExit;
+	BOOL bSaveWindowPlacement;
+	BOOL bSaveMenuSettings;
+	BOOL bSaveDirectory;
+	BOOL bLaunchClose;
+	int nTabStops;
+	int nPrimaryFont;
+	int nSecondaryFont;
+	int nLaunchSave;
+	RECT rMargins;
+	LOGFONT PrimaryFont, SecondaryFont;
+	LPTSTR szBrowser;
+	LPTSTR szArgs;
+	LPTSTR szBrowser2;
+	LPTSTR szArgs2;
+	LPTSTR szQuote;
+	BOOL bFindAutoWrap;
+	BOOL bAutoIndent;
+	BOOL bInsertSpaces;
+	BOOL bNoCaptionDir;
+	BOOL bHideGotoOffset;
+	BOOL bRecentOnOwn;
+	BOOL bDontInsertTime;
+	BOOL bNoWarningPrompt;
+	BOOL bUnFlatToolbar;
+	BOOL bStickyWindow;
+	BOOL bReadOnlyMenu;
+//	UINT nStatusFontWidth;
+	UINT nSelectionMarginWidth;
+	UINT nMaxMRU;
+	DWORD nFormat;
+	UINT nTransparentPct;
+	BOOL bSystemColours;
+	BOOL bSystemColours2;
+	COLORREF BackColour, FontColour;
+	COLORREF BackColour2, FontColour2;
+	BOOL bNoSmartHome;
+	BOOL bNoAutoSaveExt;
+	BOOL bContextCursor;
+	BOOL bCurrentFindFont;
+#ifndef USE_RICH_EDIT
+	BOOL bDefaultPrintFont;
+	BOOL bAlwaysLaunch;
+#else
+	BOOL bSuppressUndoBufferPrompt;
+	BOOL bLinkDoubleClick;
+	BOOL bHideScrollbars;
+#endif
+	BOOL bNoFaves;
+	BOOL bPrintWithSecondaryFont;
+	BOOL bNoSaveHistory;
+	BOOL bNoFindAutoSelect;
+	BOOL bDigitGrp;
+	LPTSTR szLangPlugin;
+	LPTSTR MacroArray[10];
+	LPTSTR szFavDir;
+	LPTSTR szCustomDate;
+	LPTSTR szCustomDate2;
+	BOOL bDebug;
+} option_struct;
+
 #include "globals.h"
 #include "resource.h"
 #include "macros.h"
@@ -109,11 +167,11 @@ void SelectWord(LPTSTR* target, BOOL bSmart, BOOL bAutoSelect);
 void SetFont(HFONT* phfnt, BOOL bPrimary);
 BOOL SetClientFont(BOOL bPrimary);
 void SetTabStops(void);
-BOOL CALLBACK AboutDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
-BOOL CALLBACK AdvancedPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
-BOOL CALLBACK Advanced2PageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
-BOOL CALLBACK GeneralPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
-BOOL CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+INT_PTR CALLBACK AboutDialogProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+INT_PTR CALLBACK AdvancedPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+INT_PTR CALLBACK Advanced2PageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+INT_PTR CALLBACK GeneralPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
+INT_PTR CALLBACK ViewPageProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam);
 LRESULT WINAPI MainWndProc(HWND hwndMain, UINT Msg, WPARAM wParam, LPARAM lParam);
 int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPTSTR lpCmdLine, int nCmdShow);
 
